@@ -1,0 +1,236 @@
+{
+  "info": {
+    "name": "Store API (10-store)",
+    "_postman_id": "a1b2c3d4-1010-4000-8000-store0000010",
+    "description": "Postman collection for Store project: Categories, Suppliers, Products, Sell/Restock, and all error cases (400, 404, 409).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Get All Categories",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/categories" }
+        },
+        {
+          "name": "Get Category By Id",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/categories/1" }
+        },
+        {
+          "name": "Get Category Products",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/categories/1/products" }
+        },
+        {
+          "name": "Create Category (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Monitors\"\n}" },
+            "url": "{{baseUrl}}/api/categories"
+          }
+        },
+        {
+          "name": "Update Category (200)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Gaming Monitors\"\n}" },
+            "url": "{{baseUrl}}/api/categories/3"
+          }
+        },
+        {
+          "name": "Delete Category (204)",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/categories/3" }
+        }
+      ]
+    },
+    {
+      "name": "Suppliers",
+      "item": [
+        {
+          "name": "Get All Suppliers",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/suppliers" }
+        },
+        {
+          "name": "Get Supplier By Id",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/suppliers/1" }
+        },
+        {
+          "name": "Get Supplier Products",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/suppliers/1/products" }
+        },
+        {
+          "name": "Create Supplier (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Alex Tech\",\n  \"phone\": \"034445555\",\n  \"city\": \"Alexandria\"\n}" },
+            "url": "{{baseUrl}}/api/suppliers"
+          }
+        },
+        {
+          "name": "Update Supplier (200)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Alex Tech Co\",\n  \"phone\": \"034445556\",\n  \"city\": \"Alexandria\"\n}" },
+            "url": "{{baseUrl}}/api/suppliers/3"
+          }
+        },
+        {
+          "name": "Delete Supplier (204)",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/suppliers/3" }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get All Products",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/products" }
+        },
+        {
+          "name": "Get Product By Id",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/products/1" }
+        },
+        {
+          "name": "Create Product (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Logitech Mouse\",\n  \"price\": 600,\n  \"stock\": 15,\n  \"categoryId\": 2,\n  \"supplierId\": 2\n}" },
+            "url": "{{baseUrl}}/api/products"
+          }
+        },
+        {
+          "name": "Update Product (200)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Logitech Mouse Pro\",\n  \"price\": 750,\n  \"stock\": 20,\n  \"categoryId\": 2,\n  \"supplierId\": 2\n}" },
+            "url": "{{baseUrl}}/api/products/3"
+          }
+        },
+        {
+          "name": "Sell Product (200)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"quantity\": 2\n}" },
+            "url": "{{baseUrl}}/api/products/1/sell"
+          }
+        },
+        {
+          "name": "Restock Product (200)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"quantity\": 5\n}" },
+            "url": "{{baseUrl}}/api/products/1/restock"
+          }
+        },
+        {
+          "name": "Delete Product (204)",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/products/3" }
+        }
+      ]
+    },
+    {
+      "name": "Error Cases",
+      "item": [
+        {
+          "name": "400 Validation Error (Product)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"\",\n  \"price\": 0,\n  \"stock\": -1,\n  \"categoryId\": null,\n  \"supplierId\": null\n}" },
+            "url": "{{baseUrl}}/api/products"
+          }
+        },
+        {
+          "name": "400 Validation Error (Quantity > 1000)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"quantity\": 1001\n}" },
+            "url": "{{baseUrl}}/api/products/1/restock"
+          }
+        },
+        {
+          "name": "404 Product Not Found",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/products/999" }
+        },
+        {
+          "name": "404 Foreign Key Category Not Found",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test Item\",\n  \"price\": 100,\n  \"stock\": 5,\n  \"categoryId\": 999,\n  \"supplierId\": 1\n}" },
+            "url": "{{baseUrl}}/api/products"
+          }
+        },
+        {
+          "name": "409 Duplicate Category Name",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Laptops\"\n}" },
+            "url": "{{baseUrl}}/api/categories"
+          }
+        },
+        {
+          "name": "409 Duplicate Supplier Name",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Nile Tech\",\n  \"phone\": \"02\",\n  \"city\": \"Cairo\"\n}" },
+            "url": "{{baseUrl}}/api/suppliers"
+          }
+        },
+        {
+          "name": "409 Duplicate Product Name",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"USB-C hub\",\n  \"price\": 850,\n  \"stock\": 10,\n  \"categoryId\": 2,\n  \"supplierId\": 2\n}" },
+            "url": "{{baseUrl}}/api/products"
+          }
+        },
+        {
+          "name": "409 Sell More Than Stock",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"quantity\": 999\n}" },
+            "url": "{{baseUrl}}/api/products/1/sell"
+          }
+        },
+        {
+          "name": "409 Price Change > 50%",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Lenovo IdeaPad 5\",\n  \"price\": 60000,\n  \"stock\": 6,\n  \"categoryId\": 1,\n  \"supplierId\": 1\n}" },
+            "url": "{{baseUrl}}/api/products/1"
+          }
+        },
+        {
+          "name": "409 Delete Category With Products",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/categories/1" }
+        },
+        {
+          "name": "409 Delete Supplier With Products",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/suppliers/1" }
+        }
+      ]
+    }
+  ]
+}
