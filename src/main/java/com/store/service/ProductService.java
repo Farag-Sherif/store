@@ -70,7 +70,6 @@ public class ProductService {
                 && repository.existsByNameIgnoreCase(request.name())) {
             throw new ConflictException("product '" + request.name() + "' already exists");
         }
-        // Price cannot change by more than 50% in a single update (up or down).
         if (Math.abs((long) request.price() - product.getPrice()) * 2 > product.getPrice()) {
             throw new ConflictException("price cannot change by more than 50% at once (current price: " + product.getPrice() + ")");
         }
