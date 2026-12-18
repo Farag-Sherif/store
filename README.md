@@ -21,8 +21,6 @@ Then open **Query Tool** on the `store` database (connected as user `store`), pa
 
 `spring.jpa.hibernate.ddl-auto=validate` is enabled in `src/main/resources/application.properties`.
 
-Swagger UI is available at `http://localhost:8080/swagger-ui.html`.
-
 ## 3. Postman Collection
 
-Import [store-postman-collection.json](store-postman-collection.json) into Postman to test all CRUD endpoints, `/sell`, `/restock`, nested `/products` endpoints, and all 400 / 404 / 409 error cases.
+Import [store.postman_collection.json](store.postman_collection.json) into Postman to test all CRUD endpoints, `/sell`, `/restock`, nested `/products` endpoints, and all 400 / 404 / 409 error cases.
